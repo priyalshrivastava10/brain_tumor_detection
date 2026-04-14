@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuromind - Brain Tumor Detection AI</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+    <div class="background-animation">
+        <div class="stars-layer"></div>
+        <i class="fa-solid fa-rocket spaceship"></i>
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        
+        <header class="header">
+            <h1 class="title">Neuromind <span class="ai-badge">AI</span></h1>
+            <p class="subtitle">Advanced CNN Model for Brain Tumor Detection from MRI Scans</p>
+        </header>
+
+        <section class="scanner-section">
+            <div class="glass-card upload-container" id="upload-zone">
+                
+                <!-- Initial State -->
+                <div class="upload-state" id="initial-state">
+                    <div class="upload-icon-wrapper">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <h2>Drag & Drop MRI Scan</h2>
+                    <p>or click to browse from your device</p>
+                    <span class="file-info">Supports JPEG, PNG, JPG</span>
+                    <input type="file" id="file-input" accept="image/png, image/jpeg, image/jpg" hidden>
+                </div>
+
+                <!-- Preview State -->
+                <div class="preview-state hidden" id="preview-state">
+                    <img id="image-preview" src="" alt="MRI Preview">
+                    <div class="action-buttons">
+                        <button class="btn btn-secondary" id="btn-cancel">
+                            <i class="fa-solid fa-rotate-left"></i> Reselect
+                        </button>
+                        <button class="btn btn-primary" id="btn-analyze">
+                            <i class="fa-solid fa-microchip"></i> Analyze Scan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div class="loading-state hidden" id="loading-state">
+                    <div class="scanner-line"></div>
+                    <img id="image-scanning" src="" alt="MRI Scanning">
+                    <div class="loading-text">
+                        <span class="pulse-text">AI is analyzing brain tissue...</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Result Card -->
+            <div class="glass-card result-container hidden" id="result-container">
+                <div class="result-header">
+                    <h3>Analysis Report</h3>
+                    <button class="btn-icon" id="btn-close-result"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                
+                <div class="result-body">
+                    <div class="diagnosis-box" id="diagnosis-box">
+                        <i class="fa-solid fa-circle-exclamation status-icon" id="status-icon"></i>
+                        <h2 id="diagnosis-text">Tumor Detected</h2>
+                    </div>
+
+                    <div class="confidence-section">
+                        <div class="confidence-header">
+                            <span>AI Confidence Level</span>
+                            <span id="confidence-percentage">91.4%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="info-note">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <p>This is an AI-generated analysis. Always consult with a qualified neurologist or radiologist for a definitive diagnosis.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="team-section">
+            <div class="team-block-gradient glowing">
+                <div class="team-block-header">
+                    <h3>Semester 4 Project</h3>
+                </div>
+                <div class="team-members">
+                    <div class="member">
+                        <i class="fa-solid fa-user-astronaut"></i>
+                        <div class="member-info">
+                            <h4>Priyal</h4>
+                            <span>S24cseu2582</span>
+                        </div>
+                    </div>
+                    
+                    <div class="member-divider"></div>
+                    
+                    <div class="member">
+                        <i class="fa-solid fa-user-astronaut"></i>
+                        <div class="member-info">
+                            <h4>Astha Karanwal</h4>
+                            <span>s24cseu2570</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
