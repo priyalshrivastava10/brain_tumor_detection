@@ -73,36 +73,30 @@
 
 ## 🏗️ Architecture & Workflow
 
-```mermaid
-flowchart TD
-    UI["🖥️ Browser Frontend\nHTML • CSS • JavaScript\nDrag & Drop MRI Upload"]
-
-    UI -- "POST /predict\n(multipart/form-data)" --> S1
-
-    subgraph BACKEND["⚡ FastAPI — Inference Pipeline"]
-        S1["1 · Decode Image\n(cv2.imdecode)"]
-        S2["2 · Crop Brain ROI\n(Threshold → Erode → Dilate → Contour)"]
-        S3["3 · Resize to 240×240\n(INTER_CUBIC)"]
-        S4["4 · Normalize Pixels\n(pixel / 255.0)"]
-        S5["5 · CNN Prediction\n(model.predict — Sigmoid)"]
-        S1 --> S2 --> S3 --> S4 --> S5
-    end
-
-    MODEL[("🧠 model.h5\nPre-trained CNN Weights")]
-    MODEL -. "Loaded at startup" .-> S5
-
-    S5 -- "JSON Response\n{has_tumor, confidence,\ntumor_probability}" --> UI
+```
+┌──────────────┐       POST /predict       ┌──────────────────────┐
+│              │  ───────────────────────►  │   FastAPI Backend    │
+│   Browser    │       (multipart/form)     │                      │
+│   Frontend   │                            │  1. Decode image     │
+│  (HTML/CSS/  │  ◄───────────────────────  │  2. Crop brain ROI   │
+│    JS)       │       JSON response        │  3. Resize 240×240   │
+└──────────────┘   {has_tumor, confidence}  │  4. Normalize [0,1]  │
+                                            │  5. CNN inference    │
+                                            └──────────┬───────────┘
+                                                       │
+                                              ┌────────▼────────┐
+                                              │   model.h5      │
+                                              │  (CNN weights)   │
+                                              └─────────────────┘
 ```
 
 ### Inference Pipeline
 
-| Step | Operation | Detail |
-|:---:|---|---|
-| **1** | **Upload** | User drops an MRI scan via drag-and-drop or file browser |
-| **2** | **Contour Cropping** | OpenCV isolates the brain region — grayscale → Gaussian blur → binary threshold → erode/dilate → largest contour crop |
-| **3** | **Resize & Normalize** | Image resized to `240×240×3` via cubic interpolation; pixels scaled to `[0, 1]` |
-| **4** | **Prediction** | CNN outputs a sigmoid probability; values `> 0.5` classify as tumor |
-| **5** | **Response** | JSON with `has_tumor` (bool), `confidence` (float), `tumor_probability` (float) |
+1. **Upload** — User drops an MRI scan image via the browser interface
+2. **Contour Cropping** — OpenCV isolates the brain region by detecting the largest contour after thresholding, erosion, and dilation
+3. **Resize & Normalize** — Image is resized to `240×240×3` and pixel values are scaled to `[0, 1]`
+4. **Prediction** — The CNN outputs a sigmoid probability; values `> 0.5` indicate a tumor
+5. **Response** — JSON payload with `has_tumor` (bool), `confidence` (float), and `tumor_probability` (float)
 
 ---
 
